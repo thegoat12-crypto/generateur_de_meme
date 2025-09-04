@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Générateur de Mèmes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<div class="container">
+  <h1>Générateur de Mèmes</h1>
+
+  <!-- Upload image -->
+  <label for="imageInput">Choisir une image</label>
+  <input type="file" id="imageInput" accept="image/*" title="Sélectionnez une image à utiliser pour le mème">
+
+  <!-- Canvas -->
+  <div id="canvas-container">
+    <canvas id="memeCanvas"></canvas>
+  </div>
+
+  <!-- Textes -->
+  <div id="text-controls">
+    <input type="text" id="topText" placeholder="Texte en haut">
+    <input type="text" id="bottomText" placeholder="Texte en bas">
+  </div>
+
+  <!-- Boutons -->
+  <div id="buttons">
+    <button id="downloadBtn">⬇ Télécharger</button>
+    <button id="shareBtn">📤 Partager</button>
+  </div>
+
+  <!-- Galerie -->
+  <h2>📸 Galerie</h2>
+  <div id="gallery">
+    {% for meme in gallery %}
+      <div class="gallery-item" data-img="{{ meme.img_url }}" 
+           data-top="{{ meme.top_text }}" data-bottom="{{ meme.bottom_text }}"
+           data-topx="{{ meme.top_x }}" data-topy="{{ meme.top_y }}"
+           data-bottomx="{{ meme.bottom_x }}" data-bottomy="{{ meme.bottom_y }}">
+        <img src="{{ meme.img_url }}" alt="meme">
+        <button class="deleteBtn">🗑 Supprimer</button>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+<!-- +// Charger la galerie au démarrage -->
+<script>
+  window.onload = function() {
+    fetch("/get_memes")
+      .then(response => response.json())
+      .then(data => {
+        data.forEach(meme => {
+          addToGallery(meme);
+        });
+      });
+  };
+</script>   
